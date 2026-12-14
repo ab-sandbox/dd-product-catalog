@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import ProductList from "./components/ProductList";
+import RequestState from "./components/RequestState";
 import type { Product, ProductsResponse, RequestStatus } from "./types";
 
 const PRODUCTS_URL = "https://dummyjson.com/products?limit=30";
@@ -29,28 +31,14 @@ export default function App() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
+    <main className="mx-auto max-w-6xl p-4 sm:p-6">
       <h1 className="text-2xl font-bold">Каталог товаров</h1>
 
-      {status === "loading" && <p className="mt-4">Загрузка товаров...</p>}
+      <div className="mt-6">
+        <RequestState status={status} />
 
-      {status === "error" && (
-        <p className="mt-4 text-red-600">Не удалось загрузить товары</p>
-      )}
-
-      {status === "ready" && (
-        <div className="mt-4">
-          <p>Загружено товаров: {products.length}</p>
-
-          <ul className="mt-4 space-y-2">
-            {products.map((product) => (
-              <li key={product.id}>
-                {product.title} — {product.price}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+        {status === "ready" && <ProductList products={products} />}
+      </div>
     </main>
   );
 }
