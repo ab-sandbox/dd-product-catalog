@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import ProductList from "./components/ProductList";
-import RequestState from "./components/RequestState";
-import SearchForm from "./components/SearchForm";
+import { Route, Routes } from "react-router-dom";
+import Navigation from "./components/Navigation";
+import CatalogPage from "./pages/CatalogPage";
+import FavoritesPage from "./pages/FavoritesPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import type { Product, ProductsResponse, RequestStatus } from "./types";
 
 const PRODUCTS_URL = "https://dummyjson.com/products?limit=30";
@@ -9,7 +11,6 @@ const PRODUCTS_URL = "https://dummyjson.com/products?limit=30";
 export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const [status, setStatus] = useState<RequestStatus>("loading");
-  const [query, setQuery] = useState("");
 
   useEffect(() => {
     async function loadProducts() {
@@ -32,23 +33,20 @@ export default function App() {
     void loadProducts();
   }, []);
 
-  const filteredProducts = products.filter((product) =>
-    product.title.toLowerCase().includes(query.toLowerCase()),
-  );
-
   return (
     <main className="mx-auto max-w-6xl p-4 sm:p-6">
-      <h1 className="text-2xl font-bold">Каталог товаров</h1>
+      <Navigation />
 
-      <div className="mt-6">
-        <SearchForm onSearch={setQuery} />
-      </div>
+      <Routes>
+        <Route
+          path="/"
+          element={<CatalogPage products={products} status={status} />}
+        />
 
-      <div className="mt-6">
-        <RequestState status={status} />
+        <Route path="/favorites" element={<FavoritesPage />} />
 
-        {status === "ready" && <ProductList products={filteredProducts} />}
-      </div>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </main>
   );
 }
