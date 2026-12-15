@@ -3,9 +3,15 @@ import { Link } from "react-router-dom";
 
 interface ProductCardProps {
   product: Product;
+  isFavorite: boolean;
+  onToggleFavorite: (id: number) => void;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  isFavorite,
+  onToggleFavorite,
+}: ProductCardProps) {
   return (
     <article className="rounded-lg border border-slate-200 p-4">
       <h2 className="text-lg font-semibold">
