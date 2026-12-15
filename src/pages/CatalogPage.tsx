@@ -7,9 +7,16 @@ import RequestState from "../components/RequestState";
 interface CatalogPageProps {
   products: Product[];
   status: RequestStatus;
+  favoriteIds: number[];
+  onToggleFavorite: (id: number) => void;
 }
 
-export default function CatalogPage({ products, status }: CatalogPageProps) {
+export default function CatalogPage({
+  products,
+  status,
+  favoriteIds,
+  onToggleFavorite,
+}: CatalogPageProps) {
   const [query, setQuery] = useState("");
 
   const filteredProducts = products.filter((product) =>
@@ -27,7 +34,13 @@ export default function CatalogPage({ products, status }: CatalogPageProps) {
       <div className="mt-6">
         <RequestState status={status} />
 
-        {status === "ready" && <ProductList products={filteredProducts} />}
+        {status === "ready" && (
+          <ProductList
+            products={filteredProducts}
+            favoriteIds={favoriteIds}
+            onToggleFavorite={onToggleFavorite}
+          />
+        )}
       </div>
     </>
   );

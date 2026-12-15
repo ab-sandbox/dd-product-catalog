@@ -12,6 +12,7 @@ const PRODUCTS_URL = "https://dummyjson.com/products?limit=30";
 export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const [status, setStatus] = useState<RequestStatus>("loading");
+  const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
 
   useEffect(() => {
     async function loadProducts() {
@@ -34,21 +35,52 @@ export default function App() {
     void loadProducts();
   }, []);
 
+  function toggleFavorite(id: number) {
+    setFavoriteIds((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id],
+    );
+  }
+
   return (
     <main className="mx-auto max-w-6xl p-4 sm:p-6">
-      <Navigation />
+      <Navigation favoriteCount={favoriteIds.length} />
 
       <Routes>
         <Route
           path="/"
-          element={<CatalogPage products={products} status={status} />}
+          element={
+            <CatalogPage
+              products={products}
+              status={status}
+              favoriteIds={favoriteIds}
+              onToggleFavorite={toggleFavorite}
+            />
+          }
         />
 
-        <Route path="/favorites" element={<FavoritesPage />} />
+        <Route
+          path="/favorites"
+          element={
+            <FavoritesPage
+              products={products}
+              favoriteIds={favoriteIds}
+              onToggleFavorite={toggleFavorite}
+            />
+          }
+        />
 
         <Route
           path="/products/:id"
-          element={<ProductPage products={products} status={status} />}
+          element={
+            <ProductPage
+              products={products}
+              status={status}
+              favoriteIds={favoriteIds}
+              onToggleFavorite={toggleFavorite}
+            />
+          }
         />
 
         <Route path="*" element={<NotFoundPage />} />

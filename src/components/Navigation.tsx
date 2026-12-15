@@ -1,6 +1,10 @@
 import { NavLink } from "react-router-dom";
 
-export default function Navigation() {
+interface NavigationProps {
+  favoriteCount: number;
+}
+
+export default function Navigation({ favoriteCount }: NavigationProps) {
   return (
     <nav className="mb-6 flex flex-wrap gap-4 border-b border-slate-200 pb-4">
       <NavLink
@@ -23,7 +27,7 @@ export default function Navigation() {
             : "text-slate-500 hover:text-slate-900"
         }
       >
-        Избранное
+        Избранное ({favoriteCount})
       </NavLink>
     </nav>
   );
