@@ -1,24 +1,106 @@
-## Стартовый проект ДЗ 5
+# Product Catalog
 
-Здесь настроены Vite, React, TypeScript, React Router и Tailwind CSS. Загрузка основного API, страницы, форма поиска, избранное и компоненты товара не реализованы.
+A single-page product catalog application built with React, TypeScript, React Router, and Tailwind CSS.
 
-Для каталога выберите один из двух API:
+## Features
 
-| Источник | Запрос | Формат ответа и число карточек |
-|---|---|---|
-| DummyJSON | `GET https://dummyjson.com/products?limit=30` | Объект с массивом `products: Product[]`; выведите 30 товаров из этого массива. |
-| Fake Store API | `GET https://fakestoreapi.com/products` без параметров | Непосредственно массив `Product[]`; выведите все товары из ответа. |
+- Product catalog loaded from an external REST API.
+- Loading and error states.
+- Case-insensitive product search with input validation.
+- Responsive product grid.
+- Individual product pages with dynamic routing.
+- Favorites management with shared application state.
+- Real-time favorites counter.
+- Unknown product and route handling.
 
-Файл `public/data/products-fallback.json` содержит 30 учебных товаров в формате DummyJSON: объект с массивом `products`. Если выбранный API недоступен, для локальной отладки временно используйте URL `/data/products-fallback.json`. При выборе Fake Store API временно берите массив из `products`. Перед сдачей восстановите URL и разбор ответа выбранного API. Автоматическую подмену API резервным файлом при ошибке не добавляйте.
+## Technology Stack
 
-Если оба API недоступны, сообщите преподавателю об этом в ответе на задание. Резервный файл не подтверждает работу с публичным API; порядок проверки преподаватель сообщит отдельно.
+- React
+- TypeScript
+- React Router
+- Tailwind CSS
+- Vite
+- DummyJSON REST API
 
-После копирования в отдельную папку выполните:
+## Getting Started
 
-```plaintext
+### Install dependencies
+
+```bash
 npm ci
-npm run build
+```
+
+### Start the development server
+
+```bash
 npm run dev
 ```
 
-Замените этот README своим: укажите выбранный API и ссылку на URL запроса, ограничения и пройденные проверочные сценарии из условия ДЗ. Для полной работы также опишите маршруты.
+Open http://localhost:5173 in your browser.
+
+### Build for production
+
+```bash
+npm run build
+```
+
+### Preview the production build
+
+```bash
+npm run preview
+```
+
+## Application Routes
+
+| Route           | Description                |
+| --------------- | -------------------------- |
+| `/`             | Product catalog and search |
+| `/products/:id` | Product details            |
+| `/favorites`    | Favorite products          |
+| `*`             | Not found page             |
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── FavoriteButton.tsx
+│   ├── Navigation.tsx
+│   ├── ProductCard.tsx
+│   ├── ProductList.tsx
+│   ├── RequestState.tsx
+│   └── SearchForm.tsx
+├── pages/
+│   ├── CatalogPage.tsx
+│   ├── FavoritesPage.tsx
+│   ├── NotFoundPage.tsx
+│   └── ProductPage.tsx
+├── App.tsx
+├── index.css
+├── main.tsx
+└── types.ts
+```
+
+## Data Source
+
+The application retrieves 30 products from the DummyJSON API:
+
+```http
+GET https://dummyjson.com/products?limit=30
+```
+
+Product search and favorites management are performed on the client side without additional API requests.
+
+Favorites are stored in the application state and preserved during navigation. A full page reload resets the favorites list.
+
+## Architecture
+
+The root application component manages product loading, shared favorites state, and routing.
+
+Page components handle route-specific behavior, while reusable UI components receive data and callbacks through props.
+
+The application uses React's built-in state management without additional state management libraries.
+
+## Educational Context
+
+Developed as part of the MEPhI Digital Department frontend development course.
